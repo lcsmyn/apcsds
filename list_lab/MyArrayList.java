@@ -30,7 +30,15 @@ public class MyArrayList<E>
 	*/
 	private void doubleCapacity()
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
+		int size = size();
+		Object[] doubled = Object[2*size];
+
+		for (int i = 0; i < size(); i++)
+		{
+			doubled[i] = values[i];
+		}
+
+		values = doubled;
 	}
 
 	/**
@@ -43,12 +51,21 @@ public class MyArrayList<E>
 
 	public int size()
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
+		int count = 0;
+		Object checkNode = values[0];
+
+		while (checkNode != null)
+		{
+			checkNode = values[count+1];
+			count++;
+		}
+
+		return count;
 	}
 
 	public E get(int index)
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
+		return values[index];
 
 		//(You will need to promise the return value is of type E.)
 	}
@@ -59,7 +76,9 @@ public class MyArrayList<E>
 	*/
 	public E set(int index, E obj)
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
+		oldValue = values[index];
+		values[index] = obj;
+		return oldValue;
 
 		//(You will need to promise the return value is of type E.)
 	}
@@ -69,9 +88,20 @@ public class MyArrayList<E>
 	*/
 	public boolean add(E obj)
 	{
-		/* if values is already full, call doubleCapacity before adding */
+		int size = size();
+		if (values.length == size)
+		{
+			doubleCapacity();
+			values[size] = obj;
+			return true;
+		}
 
-		throw new RuntimeException("INSERT MISSING CODE HERE");
+		else
+		{
+			values[size] = obj;
+			return true;
+		}
+		/* if values is already full, call doubleCapacity before adding */
 	}
 
 	/**
