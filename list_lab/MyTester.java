@@ -10,5 +10,6 @@ public class MyTester {
         your.add(13);
         your.add(14);
         your.add(15);
+        your.add(2, 9);
     }
 }

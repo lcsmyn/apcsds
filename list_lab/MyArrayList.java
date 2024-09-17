@@ -27,6 +27,7 @@ public class MyArrayList<E>
 	* @postcondition replaces the array with one that is
 	*               twice as long, and copies all of the
 	*               old elements into it
+	*				called when the array is full
 	*/
 	private void doubleCapacity()
 	{
@@ -41,26 +42,38 @@ public class MyArrayList<E>
 	}
 
 	/**
-	* @postcondition returns the length of the array
+	* @return returns the length of the array
 	*/
 	public int getCapacity()
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
+		return values.length;
 	}
 
+	/**
+	 * 
+	 * @return size of the MyArrayList (number of elements currently occupied)
+	 */
 	public int size()
 	{
 		return size;
 	}
 
+	/**
+	 * 
+	 * @param index to get value from
+	 * @return the value at that index
+	 */
 	public E get(int index)
 	{
-		return (E)values[index];
+		return (E) values[index];
 
 		//(You will need to promise the return value is of type E.)
 	}
 
 	/** 
+	 * @param index to set value
+	 * @param obj to replace object at index with
+	 * @return the old value 
 	* @postcondition replaces the element at position index with obj
 	*               returns the element formerly at the specified position
 	*/
@@ -74,6 +87,8 @@ public class MyArrayList<E>
 	}
 
 	/**
+	 * @param obj the object to add to the MyArrayList
+	 * @return true
 	* @postcondition appends obj to end of list; returns true
 	*/
 	public boolean add(E obj)
@@ -96,6 +111,8 @@ public class MyArrayList<E>
 	}
 
 	/**
+	 * @param index the index to remove from
+	 * @return the object originally at index in values
 	* @postcondition removes element from position index, moving elements
 	*               at position index + 1 and higher to the left
 	*               (subtracts 1 from their indices) and adjusts size
@@ -103,8 +120,16 @@ public class MyArrayList<E>
 	*/
 	public E remove(int index)
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
+		E returnValue = (E) values[index];
 
+		for (int i = index+1; i < size; i++)
+		{
+			values[i-1] = values[i];
+		}
+
+		values[size-1] = null;
+
+		return returnValue;
 		//(You will need to promise the return value is of type E.)
 	}
 
@@ -121,7 +146,19 @@ public class MyArrayList<E>
 	*/
 	public void add(int index, E obj)
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
+		int capacity = getCapacity();
+		if (size == capacity)
+		{
+			doubleCapacity();
+		}
+
+		for (int i = size-1; i >= index; i--)
+		{
+			values[i+1] = values[i];
+		}
+
+		values[index] = obj;
+		size++;
 	}
 
 	private class MyArrayListIterator implements Iterator<E>
