@@ -128,6 +128,7 @@ public class MyArrayList<E>
 		}
 
 		values[size-1] = null;
+		size--;
 
 		return returnValue;
 		//(You will need to promise the return value is of type E.)
@@ -168,25 +169,38 @@ public class MyArrayList<E>
 
 		public MyArrayListIterator()
 		{
-			throw new RuntimeException("INSERT MISSING CODE HERE");
+			nextIndex = 0;
 		}
 
 		public boolean hasNext()
 		{
-			throw new RuntimeException("INSERT MISSING CODE HERE");
+			if (nextIndex == size)
+			{
+				return false;
+			}
+
+			return true;
 		}
 
 		public E next()
 		{
-			throw new RuntimeException("INSERT MISSING CODE HERE");
+			E returnValue = (E) values[nextIndex];
+			if (!hasNext())
+			{
+				throw new RuntimeException("no index next");
+			}
 
+			nextIndex++;
+			return returnValue;
 			//(You will need to promise the return value is of type E.)
 		}
 
 		//@postcondition removes the last element that was returned by next
 		public void remove()
 		{
-			throw new RuntimeException("INSERT MISSING CODE HERE");
+			MyArrayList.this.remove(nextIndex-1);
+			nextIndex--;
+
 		}
 	}
 }
