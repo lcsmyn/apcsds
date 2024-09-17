@@ -30,10 +30,9 @@ public class MyArrayList<E>
 	*/
 	private void doubleCapacity()
 	{
-		int size = size();
-		Object[] doubled = Object[2*size];
+		Object[] doubled = new Object[2*size];
 
-		for (int i = 0; i < size(); i++)
+		for (int i = 0; i < size; i++)
 		{
 			doubled[i] = values[i];
 		}
@@ -51,21 +50,12 @@ public class MyArrayList<E>
 
 	public int size()
 	{
-		int count = 0;
-		Object checkNode = values[0];
-
-		while (checkNode != null)
-		{
-			checkNode = values[count+1];
-			count++;
-		}
-
-		return count;
+		return size;
 	}
 
 	public E get(int index)
 	{
-		return values[index];
+		return (E)values[index];
 
 		//(You will need to promise the return value is of type E.)
 	}
@@ -76,7 +66,7 @@ public class MyArrayList<E>
 	*/
 	public E set(int index, E obj)
 	{
-		oldValue = values[index];
+		E oldValue = (E) values[index];
 		values[index] = obj;
 		return oldValue;
 
@@ -88,17 +78,18 @@ public class MyArrayList<E>
 	*/
 	public boolean add(E obj)
 	{
-		int size = size();
 		if (values.length == size)
 		{
 			doubleCapacity();
 			values[size] = obj;
+			size++;
 			return true;
 		}
 
 		else
 		{
 			values[size] = obj;
+			size++;
 			return true;
 		}
 		/* if values is already full, call doubleCapacity before adding */
