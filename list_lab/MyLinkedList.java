@@ -32,41 +32,75 @@ public class MyLinkedList<E>
 	* @precondition  0 <= index <= size / 2
 	* @postcondition starting from first, returns the node
 	*               with given index (where index 0
-	*/               returns first)
+	*               returns first)
+	*/
 	private DoubleNode getNodeFromFirst(int index)
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
+		DoubleNode node = first;
+
+		if (index == 0)
+		{
+			return node;
+		}
+
+		for (int i = 1; i <= index; i++) 
+		{
+			node = node.getNext();
+		}
+
+		return node;	
 	}
 
 	/** 
 	* @precondition  size / 2 <= index < size
 	* @postcondition starting from last, returns the node
 	*               with given index (where index size-1
-	*/               returns last)
+	*               returns last)
+	*/
 	private DoubleNode getNodeFromLast(int index)
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
-	}
+		DoubleNode node = last;
+
+		if (index == size-1)
+		{
+			return node;
+		}
+
+		for (int i = size-2; i >= index; i--) 
+		{
+			node = node.getPrevious();
+		}
+
+		return node;	
+		}
 
 	/** 
 	* @precondition  0 <= index < size
 	* @postcondition starting from first or last (whichever
 	*               is closer), returns the node with given
-	*/               index
+	*               index
+	*/
 	private DoubleNode getNode(int index)
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
+		if (index <= size/2)
+		{
+			return getNodeFromFirst(index);
+		}
+
+		else
+		{
+			return getNodeFromLast(index);
+		}
 	}
 
 	public int size()
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
+		return size;
 	}
 
 	public E get(int index)
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
-
+		return (E) getNode(index).getValue();
 		//(You will need to promise the return value is of type E.)
 	}
 
@@ -76,8 +110,10 @@ public class MyLinkedList<E>
 	*/
 	public E set(int index, E obj)
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
-
+		DoubleNode replaceNode = getNode(index);
+		E returnValue = (E) replaceNode.getValue();
+		replaceNode.setValue(obj);
+		return returnValue;
 		//(You will need to promise the return value is of type E.)
 	}
 
@@ -86,7 +122,24 @@ public class MyLinkedList<E>
 	*/
 	public boolean add(E obj)
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
+		size++;
+
+		if (first == null)
+		{
+			first = new DoubleNode(obj);
+			last = first;
+			return true;
+		}
+
+		else
+		{
+			DoubleNode addNode = new DoubleNode(obj);
+			addNode.setPrevious(last);
+			addNode.setNext(null);
+			last.setNext(addNode);
+			last = addNode;
+			return true;
+		}
 	}
 
 	/** 
@@ -97,8 +150,27 @@ public class MyLinkedList<E>
 	*/
 	public E remove(int index)
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
+		if (size == 1)
+		{
+			size--;
+			DoubleNode temp = first;
+			first = null;
+			return (E) temp.getValue();
+		}
 
+		DoubleNode removeNode = getNode(index);
+		for (int i = index; i < size-1; i++)
+		{
+			DoubleNode replaceNode = getNode(i);
+			DoubleNode nextNode = getNode(i+1);
+			replaceNode.setValue(nextNode.getValue());
+		}
+
+		size--;
+		last = null;
+		last = getNode(size-1);
+
+		return (E) removeNode.getValue();
 		//(You will need to promise the return value is of type E.)
 	}
 
@@ -110,44 +182,66 @@ public class MyLinkedList<E>
 	*/
 	public void add(int index, E obj)
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
+		size++;
+		add(null);
+		for (int i = size-1; size > index; i--)
+		{
+			DoubleNode thisNode = getNode(i);
+			DoubleNode prevNode = getNode(i-1);
+			thisNode.setValue(prevNode.getValue());
+		}
+		
+		last = getNode(size-1);
+		getNode(index).setValue(obj);
 	}
 
 	public void addFirst(E obj)
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
+		size++;
+		DoubleNode newFirst = new DoubleNode(obj);
+		first.setPrevious(newFirst);
+		newFirst.setNext(first);
+		first = newFirst;
 	}
 
 	public void addLast(E obj)
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
+		add(obj);
+		size++;
 	}
 
 	public E getFirst()
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
-
+		return (E) first.getValue();
 		//(You will need to promise the return value is of type E.)
 	}
 
 	public E getLast()
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
-
+		return (E) last.getValue();
 		//(You will need to promise the return value is of type E.)
 	}
 
 	public E removeFirst()
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
-
+		size--;
+		DoubleNode newFirst = first.getNext();
+		E returnValue = (E) first.getValue();
+		first.setNext(null);
+		newFirst.setPrevious(null);
+		first = newFirst;
+		return returnValue;
 		//(You will need to promise the return value is of type E.)
 	}
 
 	public E removeLast()
 	{
-		throw new RuntimeException("INSERT MISSING CODE HERE");
-
+		size--;
+		last.getPrevious().setNext(null);
+		last.setPrevious(null);
+		E returnValue = (E) last.getValue();
+		last = last.getPrevious();
+		return returnValue;
 		//(You will need to promise the return value is of type E.)
 	}
 
