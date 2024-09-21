@@ -158,7 +158,7 @@ public class MyLinkedList<E>
 			return (E) temp.getValue();
 		}
 
-		DoubleNode removeNode = getNode(index);
+		E returnValue = (E) getNode(index).getValue();
 		for (int i = index; i < size-1; i++)
 		{
 			DoubleNode replaceNode = getNode(i);
@@ -167,10 +167,10 @@ public class MyLinkedList<E>
 		}
 
 		size--;
-		last = null;
 		last = getNode(size-1);
+		last.setNext(null);
 
-		return (E) removeNode.getValue();
+		return returnValue;
 		//(You will need to promise the return value is of type E.)
 	}
 
