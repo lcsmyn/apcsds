@@ -150,26 +150,44 @@ public class MyLinkedList<E>
 	*/
 	public E remove(int index)
 	{
-		if (size == 1)
+		DoubleNode deleteNode = getNode(index);
+		E returnValue = (E) deleteNode.getValue();
+
+		if (size > 1)
 		{
-			size--;
-			DoubleNode temp = first;
-			first = null;
-			return (E) temp.getValue();
+			if (index == 0)
+			{
+				DoubleNode newFirst = first.getNext();
+				first.setNext(null);
+				newFirst.setPrevious(null);
+				first = newFirst;
+			}
+
+			else if (index == size-1)
+			{
+				DoubleNode newLast = last.getPrevious();
+				last.setPrevious(null);
+				newLast.setNext(null);
+				last = newLast;
+			}
+
+			else
+			{
+				DoubleNode next = deleteNode.getNext();
+				DoubleNode prev = deleteNode.getPrevious();
+				deleteNode.setNext(null);
+				deleteNode.setPrevious(null);
+				next.setPrevious(prev);
+				prev.setNext(next);
+			}
 		}
 
-		E returnValue = (E) getNode(index).getValue();
-		for (int i = index; i < size-1; i++)
+		else
 		{
-			DoubleNode replaceNode = getNode(i);
-			DoubleNode nextNode = getNode(i+1);
-			replaceNode.setValue(nextNode.getValue());
+			first = null;
 		}
 
 		size--;
-		last = getNode(size-1);
-		last.setNext(null);
-
 		return returnValue;
 		//(You will need to promise the return value is of type E.)
 	}
@@ -182,17 +200,40 @@ public class MyLinkedList<E>
 	*/
 	public void add(int index, E obj)
 	{
-		size++;
-		add(null);
-		for (int i = size-1; size > index; i--)
-		{
-			DoubleNode thisNode = getNode(i);
-			DoubleNode prevNode = getNode(i-1);
-			thisNode.setValue(prevNode.getValue());
-		}
+		// size++;
+		// add(null);
+		// for (int i = size-1; size > index; i--)
+		// {
+		// 	DoubleNode thisNode = getNode(i);
+		// 	DoubleNode prevNode = getNode(i-1);
+		// 	thisNode.setValue(prevNode.getValue());
+		// }
 		
-		last = getNode(size-1);
-		getNode(index).setValue(obj);
+		// last = getNode(size-1);
+		// getNode(index).setValue(obj);
+
+		DoubleNode addNode = new DoubleNode(obj);
+
+		if (index == 0)
+		{
+			addFirst(obj);
+		}
+
+		else if (index == size-1)
+		{
+			addLast(obj);
+		}
+
+		else
+		{
+			DoubleNode next = getNode(index);
+			DoubleNode prev = getNode(index-1);
+			addNode.setNext(next);
+			addNode.setPrevious(prev);
+			next.setPrevious(addNode);
+			prev.setNext(addNode);
+			size++;
+		}
 	}
 
 	public void addFirst(E obj)
