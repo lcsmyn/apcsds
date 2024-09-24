@@ -44,60 +44,64 @@ public class MyArrayListExtraTester {
         // }
 
 
-        // System.out.println("Test ListIterator :");
-        // your = new MyArrayList<Integer>();
-        // ArrayList<Integer> real = new ArrayList<Integer>();
+        System.out.println("Test ListIterator :");
+        your = new MyArrayList<Integer>();
+        ArrayList<Integer> real = new ArrayList<Integer>();
     
-        // for (int i=10; i<100; i+=10)
-        // {
-        //     your.add(i);
-        //     real.add(i);
-        // }
+        for (int i=10; i<100; i+=10)
+        {
+            your.add(i);
+            real.add(i);
+        }
         
-        // debug("your:  " + your);
-        // debug("real:  " + real);
+        debug("your:  " + your);
+        debug("real:  " + real);
         
-        // your_it = your.listIterator();
-        // Integer yourVal;
-        // Integer value;
-        // int index=0;
-        // while (your_it.hasNext())
-        // {
-        //     yourVal = your_it.next();
-        //     value = realit.get(index);
-        //     if (!(yourVal == value))
-        //     {
-        //         debug("Whoops ... something's wrong");
-        //         throw new RuntimeException("it.next( ) returned " +
-        //              yourVal + " and should return " + value);
-        //    }
-        //  debug("it.next() returned " +
-        //              yourVal + " and matches get(" + index +") which returned " + value);
-        //     if (your_it.nextIndex() != index ){
-        //         debug("Whoops ... something's wrong");
-        //         throw new RuntimeException("....");
-        //     }
-        //  index++;   
-        // }
+        ListIterator<Integer> your_lit = your.listIterator();
+        Integer yourVal;
+        Integer value;
+        int index=0;
+        while (your_lit.hasNext())
+        {
+            yourVal = your_lit.next();
+            value = real.get(index);
+            if (!(yourVal == value))
+            {
+                debug("Whoops ... something's wrong");
+                throw new RuntimeException("it.next( ) returned " +
+                     yourVal + " and should return " + value);
+           }
+         debug("it.next() returned " +
+                     yourVal + " and matches get(" + index +") which returned " + value);
+            if (your_lit.nextIndex() != index+1 ){
+                System.out.println(your_lit.nextIndex());
+                System.out.println(index);
+                debug("Whoops ... something's wrong");
+                throw new RuntimeException("....");
+            }
+         index++;   
+        }
         
-        // while (your_it.hasPrevious())
-        // {
-        //     yourVal = your_it.previous();
-        //     value = realit.get(index);
-        //     if (!(yourVal == value))
-        //     {
-        //         debug("Whoops ... something's wrong");
-        //         throw new RuntimeException("it.next( ) returned " +
-        //              yourVal + " and should return " + value);
-        //    }
-        //  debug("it.next() returned " +
-        //              yourVal + " and matches get(" + index +") which returned " + value);
-        //     if (your_it.previousIndex() != index ){
-        //         debug("Whoops ... something's wrong");
-        //         throw new RuntimeException("....");
-        //     }
-        //  index--;   
-        // }
+        index--;
+
+        while (your_lit.hasPrevious())
+        {
+            yourVal = your_lit.previous();
+            value = real.get(index);
+            if (!(yourVal == value))
+            {
+                debug("Whoops ... something's wrong");
+                throw new RuntimeException("it.next( ) returned " +
+                     yourVal + " and should return " + value);
+           }
+         debug("it.next() returned " +
+                     yourVal + " and matches get(" + index +") which returned " + value);
+            if (your_lit.previousIndex() != index-1 ){
+                debug("Whoops ... something's wrong");
+                throw new RuntimeException("....");
+            }
+         index--;   
+        }
                 
         // your_it = your.iterator();
         // while (your_it.hasNext())
