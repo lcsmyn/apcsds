@@ -1,5 +1,4 @@
 import java.util.Iterator;
-import java.util.ListIterator;
 
 /**
  * The MyLinkedList class provides an implementation of
@@ -17,8 +16,6 @@ public class MyLinkedList<E>
 	private DoubleNode first;
 	private DoubleNode last;
 	private int size;
-	private boolean modified = false; // for Iterator.next method so that it throws an exception if the list
-							  // has been modified since the Iterator was constructed.
 
 	public MyLinkedList()
 	{
@@ -143,7 +140,6 @@ public class MyLinkedList<E>
 	*/
 	public boolean add(E obj)
 	{
-		modified = true;
 		size++;
 
 		if (first == null)
@@ -174,7 +170,6 @@ public class MyLinkedList<E>
 	*/
 	public E remove(int index)
 	{
-		modified = true;
 		DoubleNode deleteNode = getNode(index);
 		E returnValue = (E) deleteNode.getValue();
 
@@ -227,7 +222,6 @@ public class MyLinkedList<E>
 	*/
 	public void add(int index, E obj)
 	{
-		modified = true;
 		DoubleNode addNode = new DoubleNode(obj);
 
 		if (index == 0)
@@ -259,7 +253,6 @@ public class MyLinkedList<E>
 	 */
 	public void addFirst(E obj)
 	{
-		modified = true;
 		size++;
 		DoubleNode newFirst = new DoubleNode(obj);
 		first.setPrevious(newFirst);
@@ -274,7 +267,6 @@ public class MyLinkedList<E>
 	 */
 	public void addLast(E obj)
 	{
-		modified = true;
 		add(obj);
 		size++;
 	}
@@ -358,7 +350,6 @@ public class MyLinkedList<E>
 		public MyLinkedListIterator()
 		{
 			nextNode = first;
-			modified = false;
 		}
 
 		/**
@@ -380,11 +371,6 @@ public class MyLinkedList<E>
 			if (!hasNext())
 			{
 				throw new RuntimeException("reached end of list");
-			}
-
-			if (modified)
-			{
-				throw new RuntimeException("list has been modified since construction of Iterator");
 			}
 
 			E returnValue = (E) nextNode.getValue();

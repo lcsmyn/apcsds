@@ -1,6 +1,4 @@
 import java.util.Iterator;
-import java.util.ListIterator;
-import java.util.NoSuchElementException;
 
 /**
  * The MyArrayList class provides an implementation of
@@ -19,8 +17,6 @@ public class MyArrayList<E>
 {
 	private int size;
 	private Object[] values;  //(Java doesn't let us make an array of type E)
-	private boolean modified = false; // for Iterator.next method so that it throws an exception if the list
-									  // has been modified since the Iterator was constructed.
 
 	public MyArrayList()
 	{
@@ -109,7 +105,6 @@ public class MyArrayList<E>
 	*/
 	public boolean add(E obj)
 	{
-		modified = true;
 		if (values.length == size)
 		{
 			doubleCapacity();
@@ -137,7 +132,6 @@ public class MyArrayList<E>
 	*/
 	public E remove(int index)
 	{
-		modified = true;
 		E returnValue = (E) values[index];
 
 		for (int i = index+1; i < size; i++)
@@ -161,14 +155,6 @@ public class MyArrayList<E>
 	}
 	
 	/**
-	 * @return a new MyArrayListListIterator object
-	 */
-	public ListIterator<E> listIterator()
-	{
-		return new MyArrayListListIterator();
-	}
-
-	/**
 	* @precondition  0 <= index <= size
 	* @postcondition inserts obj at position index,
 	*               moving elements at position index and higher
@@ -176,7 +162,6 @@ public class MyArrayList<E>
 	*/
 	public void add(int index, E obj)
 	{
-		modified = true;
 		int capacity = getCapacity();
 		if (size == capacity)
 		{
@@ -204,7 +189,6 @@ public class MyArrayList<E>
 		public MyArrayListIterator()
 		{
 			nextIndex = 0;
-			modified = true;
 		}
 
 		/**
@@ -250,145 +234,9 @@ public class MyArrayList<E>
 			{
 				throw new RuntimeException("at the start of the list");
 			}
-
-			for (int i = nextIndex; i < size; i++)
-			{
-				values[i-1] = values[i];
-			}
 	
-			values[size-1] = null;
-			size--;
-	
-			nextIndex--;
-		}
-	}
-
-	private class MyArrayListListIterator implements ListIterator<E>
-	{
-		//the index of the value that will be returned by next()
-		private int nextIndex;
-
-		/**
-		 * @postcondition MyArrayListIterator is initialized
-		 * with cursor before the first value of the list 
-		 */
-		public MyArrayListListIterator()
-		{
-			nextIndex = 0;
-		}
-
-		/**
-		 * @return if there are no more values after the cursor
-		 */
-		public boolean hasNext()
-		{
-			if (nextIndex == size)
-			{
-				return false;
-			}
-
-			return true;
-		}
-
-		/**
-		 * @return the value of the element the cursor was
-		 * previously before
-		 * @postcondition the cursor has moved by one element
-		 */
-		public E next()
-		{
-			if (!hasNext())
-			{
-				throw new RuntimeException("at the end of the list");
-			}
-			E returnValue = (E) values[nextIndex];
-
-			nextIndex++;
-			return returnValue;
-			//(You will need to promise the return value is of type E.)
-		}
-
-		/**
-		 * @return the index of the element to the right of the cursor, or
-		 * the size of the list if the cursor has reached the end of the list
-		 */
-		public int nextIndex()
-		{
-			if (hasNext())
-			{
-				return nextIndex;
-			}
-
-			else
-			{
-				return size;
-			}
-		}
-
-		/**
-		 * @return whether there are elements to the left of the cursor
-		 * or not
-		 */
-		public boolean hasPrevious()
-		{
-			if (nextIndex == 0)
-			{
-				return false;
-			}
-
-			return true;
-		}
-
-		/**
-		 * @return the value of the element to the left of the cursor
-		 */
-		public E previous()
-		{
-			if (!hasPrevious())
-			{
-				throw new NoSuchElementException();
-			}
-
-			E returnValue = (E) values[nextIndex-1];
-
-			nextIndex--;
-			return returnValue;
-			//(You will need to promise the return value is of type E.)
-		}
-
-		/**
-		 * @return the index of the element to the left of the cursor
-		 */
-		public int previousIndex()
-		{
-			if (hasPrevious())
-			{
-				return nextIndex-1;
-			}
-
-			else
-			{
-				return -1;
-			}
-		}
-		/**
-		 * @postcondition the object before the cursor has been
-		 * deleted and all elements to the right of the cursor
-		 * have had their indices shifted one to the left
-		 */
-		public void remove()
-		{
-			if (nextIndex == 0)
-			{
-				throw new RuntimeException("at the start of the list");
-			}
-
 			MyArrayList.this.remove(nextIndex-1);
 			nextIndex--;
 		}
-
-		public void set(Object obj) {}
-
-		public void add(Object obj) {}
 	}
 }
