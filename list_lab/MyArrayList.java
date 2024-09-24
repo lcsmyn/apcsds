@@ -2,6 +2,19 @@ import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.NoSuchElementException;
 
+/**
+ * The MyArrayList class provides an implementation of
+ * the ArrayList data structure in Java.  It also has a 
+ * nested class which implements the Iterator interface,
+ * which acts as an Iterator.  Furthermore, it has
+ * another nested class which implements the ListIterator
+ * interface, acting as a ListIterator.
+ * 
+ * @author Lucas Yuan
+ * 		   with assistance from: Ms. Mittal, who wrote the 
+ * 		   skeleton code
+ * @version September 23, 2024
+ */
 public class MyArrayList<E>
 {
 	private int size;
@@ -139,11 +152,17 @@ public class MyArrayList<E>
 		//(You will need to promise the return value is of type E.)
 	}
 
+	/**
+	 * @return a new MyArrayListIterator object
+	 */
 	public Iterator<E> iterator()
 	{
 		return new MyArrayListIterator();
 	}
-
+	
+	/**
+	 * @return a new MyArrayListListIterator object
+	 */
 	public ListIterator<E> listIterator()
 	{
 		return new MyArrayListListIterator();
@@ -289,6 +308,10 @@ public class MyArrayList<E>
 			//(You will need to promise the return value is of type E.)
 		}
 
+		/**
+		 * @return the index of the element to the right of the cursor, or
+		 * the size of the list if the cursor has reached the end of the list
+		 */
 		public int nextIndex()
 		{
 			if (hasNext())
@@ -302,6 +325,10 @@ public class MyArrayList<E>
 			}
 		}
 
+		/**
+		 * @return whether there are elements to the left of the cursor
+		 * or not
+		 */
 		public boolean hasPrevious()
 		{
 			if (nextIndex == 0)
@@ -312,6 +339,9 @@ public class MyArrayList<E>
 			return true;
 		}
 
+		/**
+		 * @return the value of the element to the left of the cursor
+		 */
 		public E previous()
 		{
 			if (!hasPrevious())
@@ -326,6 +356,9 @@ public class MyArrayList<E>
 			//(You will need to promise the return value is of type E.)
 		}
 
+		/**
+		 * @return the index of the element to the left of the cursor
+		 */
 		public int previousIndex()
 		{
 			if (hasPrevious())

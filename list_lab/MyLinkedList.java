@@ -1,6 +1,17 @@
 import java.util.Iterator;
 import java.util.ListIterator;
 
+/**
+ * The MyLinkedList class provides an implementation of
+ * the LinkedList data structure in Java.  It also has a 
+ * nested class which implements the Iterator interface,
+ * which acts as an Iterator.
+ * 
+ * @author Lucas Yuan
+ *		   with assistance from: Ms. Mittal, who wrote the 
+ * 		   skeleton code
+ * @version September 23, 2024
+ */
 public class MyLinkedList<E>
 {
 	private DoubleNode first;
