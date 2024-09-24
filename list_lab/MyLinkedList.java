@@ -93,6 +93,9 @@ public class MyLinkedList<E>
 		}
 	}
 
+	/**
+	 * @return size of the MyLinkedList
+	 */
 	public int size()
 	{
 		return size;
@@ -105,6 +108,9 @@ public class MyLinkedList<E>
 	}
 
 	/** 
+	 * @param index the index to change the value at
+	 * @param obj the new value to change to
+	 * @return the old value at position index
 	* @postcondition replaces the element at position index with obj
 	               returns the element formerly at the specified position
 	*/
@@ -118,6 +124,8 @@ public class MyLinkedList<E>
 	}
 
 	/**
+	 * @param obj object value to add to MyLinkedList
+	 * @return true
 	* @postcondition appends obj to end of list; returns true
 	*/
 	public boolean add(E obj)
@@ -143,6 +151,8 @@ public class MyLinkedList<E>
 	}
 
 	/** 
+	 * @param index the index of the node to be removed
+	 * @return the value of the node removed
 	* @postcondition removes element from position index, moving elements
 	*               at position index + 1 and higher to the left
 	*               (subtracts 1 from their indices) and adjusts size
@@ -193,6 +203,8 @@ public class MyLinkedList<E>
 	}
 
 	/** 
+	 * @param index the index to add the new node at
+	 * @param obj the value of the new node
 	* @precondition  0 <= index <= size
 	* @postcondition inserts obj at position index,
 	*                moving elements at position index and higher
@@ -200,17 +212,6 @@ public class MyLinkedList<E>
 	*/
 	public void add(int index, E obj)
 	{
-		// size++;
-		// add(null);
-		// for (int i = size-1; size > index; i--)
-		// {
-		// 	DoubleNode thisNode = getNode(i);
-		// 	DoubleNode prevNode = getNode(i-1);
-		// 	thisNode.setValue(prevNode.getValue());
-		// }
-		
-		// last = getNode(size-1);
-		// getNode(index).setValue(obj);
 
 		DoubleNode addNode = new DoubleNode(obj);
 
@@ -236,6 +237,11 @@ public class MyLinkedList<E>
 		}
 	}
 
+	/**
+	 * @param obj the value of the node to add
+	 * @postcondition new node is added to the start
+	 * of the list
+	 */
 	public void addFirst(E obj)
 	{
 		size++;
@@ -245,24 +251,39 @@ public class MyLinkedList<E>
 		first = newFirst;
 	}
 
+	/**
+	 * @param obj the value of the node to add
+	 * @postcondition new node is added to the end
+	 * of the list
+	 */
 	public void addLast(E obj)
 	{
 		add(obj);
 		size++;
 	}
 
+	/**
+	 * @return the value of the first node
+	 */
 	public E getFirst()
 	{
 		return (E) first.getValue();
 		//(You will need to promise the return value is of type E.)
 	}
 
+	/**
+	 * @return the value of the last node
+	 */
 	public E getLast()
 	{
 		return (E) last.getValue();
 		//(You will need to promise the return value is of type E.)
 	}
 
+	/**
+	 * @return the value of the first node
+	 * @postcondition the first node is removed
+	 */
 	public E removeFirst()
 	{
 		size--;
@@ -275,6 +296,10 @@ public class MyLinkedList<E>
 		//(You will need to promise the return value is of type E.)
 	}
 
+	/**
+	 * @return the value of the last node
+	 * @postcondition the last node is removed
+	 */
 	public E removeLast()
 	{
 		size--;
@@ -286,6 +311,9 @@ public class MyLinkedList<E>
 		//(You will need to promise the return value is of type E.)
 	}
 
+	/**
+	 * @return a MyLinkedListIterator nested class
+	 */
 	public Iterator<E> iterator()
 	{
 		return new MyLinkedListIterator();
@@ -295,27 +323,81 @@ public class MyLinkedList<E>
 	{
 		private DoubleNode nextNode;
 
+		/**
+		 * @postcondition initializes the cursor to be right before
+		 * the first node of the MyLinkedList
+		 */
 		public MyLinkedListIterator()
 		{
-			throw new RuntimeException("INSERT MISSING CODE HERE");
+			nextNode = first;
 		}
 
+		/**
+		 * @return whether there is a node to the right of the
+		 * cursor or not
+		 */
 		public boolean hasNext()
 		{
-			throw new RuntimeException("INSERT MISSING CODE HERE");
+			return (nextNode != null);
 		}
 
+		/**
+		 * @return the value of the node originally to the right 
+		 * of the cursor
+		 * @postcondition the cursor has moved right by one node
+		 */
 		public E next()
 		{
-			throw new RuntimeException("INSERT MISSING CODE HERE");
+			if (!hasNext())
+			{
+				throw new RuntimeException("reached end of list");
+			}
 
+			E returnValue = (E) nextNode.getValue();
+			nextNode = nextNode.getNext();
+			return returnValue;
+			
 			//(You will need to promise the return value is of type E.)
 		}
 
-		//@postcondition removes the last element that was returned by next
+		/**
+		 * @postcondition the node immediately to the left of
+		 * the cursor is removed
+		 */
 		public void remove()
 		{
-			throw new RuntimeException("INSERT MISSING CODE HERE");
+			if (hasNext())
+			{
+				if (nextNode == first)
+				{
+					throw new RuntimeException("at the beginning of linked list");
+				}
+
+				if (nextNode.getPrevious() == first)
+				{
+					// nextNode.setPrevious(null);
+					// first.setNext(null);
+					// first = nextNode;
+					// size--;
+					removeFirst();
+				}
+
+				else
+				{
+					DoubleNode previous = nextNode.getPrevious();
+					DoubleNode beforePrevious = previous.getPrevious();
+					beforePrevious.setNext(nextNode);
+					nextNode.setPrevious(beforePrevious);
+					previous.setNext(null);
+					previous.setPrevious(null);
+					size--;
+				}
+			}
+
+			else
+			{
+				removeLast();
+			}
 		}
 	}
 }

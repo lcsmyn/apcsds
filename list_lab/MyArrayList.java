@@ -167,11 +167,18 @@ public class MyArrayList<E>
 		//the index of the value that will be returned by next()
 		private int nextIndex;
 
+		/**
+		 * @postcondition MyArrayListIterator is initialized
+		 * with cursor before the first value of the list 
+		 */
 		public MyArrayListIterator()
 		{
 			nextIndex = 0;
 		}
 
+		/**
+		 * @return if there are no more values after the cursor
+		 */
 		public boolean hasNext()
 		{
 			if (nextIndex == size)
@@ -182,12 +189,17 @@ public class MyArrayList<E>
 			return true;
 		}
 
+		/**
+		 * @return the value of the element the cursor was
+		 * previously before
+		 * @postcondition the cursor has moved by one element
+		 */
 		public E next()
 		{
 			E returnValue = (E) values[nextIndex];
 			if (!hasNext())
 			{
-				throw new RuntimeException("no index next");
+				throw new RuntimeException("at the end of the list");
 			}
 
 			nextIndex++;
@@ -195,12 +207,20 @@ public class MyArrayList<E>
 			//(You will need to promise the return value is of type E.)
 		}
 
-		//@postcondition removes the last element that was returned by next
+		/**
+		 * @postcondition the object before the cursor has been
+		 * deleted and all elements to the right of the cursor
+		 * have had their indices shifted one to the left
+		 */
 		public void remove()
 		{
+			if (nextIndex == 0)
+			{
+				throw new RuntimeException("at the start of the list");
+			}
+
 			MyArrayList.this.remove(nextIndex-1);
 			nextIndex--;
-
 		}
 	}
 }
