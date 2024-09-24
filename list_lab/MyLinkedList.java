@@ -302,12 +302,23 @@ public class MyLinkedList<E>
 	 */
 	public E removeLast()
 	{
-		size--;
-		last.getPrevious().setNext(null);
-		last.setPrevious(null);
-		E returnValue = (E) last.getValue();
-		last = last.getPrevious();
-		return returnValue;
+		if (size > 1)
+		{
+			size--;
+			last.getPrevious().setNext(null);
+			last.setPrevious(null);
+			E returnValue = (E) last.getValue();
+			last = last.getPrevious();
+			return returnValue;
+		}
+
+		else
+		{
+			size--;
+			E returnValue = (E) last.getValue();
+			last = null;
+			return returnValue;
+		}
 		//(You will need to promise the return value is of type E.)
 	}
 
