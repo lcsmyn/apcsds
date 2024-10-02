@@ -1,5 +1,3 @@
-package stack_lab;
-
 public class MyStackTester {
     public static void main(String[] args)
     {

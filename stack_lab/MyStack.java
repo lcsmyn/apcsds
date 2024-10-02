@@ -1,5 +1,3 @@
-package stack_lab;
-
 import java.util.EmptyStackException;
 
 public class MyStack<E> 

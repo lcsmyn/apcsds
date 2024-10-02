@@ -1,5 +1,3 @@
-package stack_lab;
-
 public class Node<E> 
 {
     private E value;
