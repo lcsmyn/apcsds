@@ -35,10 +35,8 @@ public class MyStack<E>
         }
         else
         {
-            Node<E> newTop = top.getNext();
             E returnValue = top.getValue();
-            top = null;
-            top = newTop;
+            top = top.getNext();
             return returnValue;
         }
     }
@@ -53,7 +51,7 @@ public class MyStack<E>
         MyStack<E> otherStack = new MyStack<E>();
         int index = 1;
 
-        while ((top.getValue() != object) && !isEmpty())
+        while (!isEmpty() && (top.getValue() != object))
         {
             otherStack.push(pop());
             index++;
@@ -80,7 +78,7 @@ public class MyStack<E>
         }
 
         MyStack<E> otherStack = new MyStack<E>();
-        int size = 1;
+        int size = 0;
 
         while (!isEmpty())
         {
