@@ -1,4 +1,4 @@
-import java.util.Stack;
+import java.util.*;
 
 /**
  * Write a description of class StringUtil here.
@@ -90,9 +90,68 @@ public class Expressions
     {
         Stack<String> postFix = new Stack<String>();
         String strPostfix = "";
+        String[] tokens = expr.split(" ");
+        int len = tokens.length;
+        String[] operations = {"+", "-", "*", "/", "%"};
+        List operationsList = Arrays.asList(operations);
+        String[] open = {"(", "[", "{"};
+        List openList = Arrays.asList(open);
+        String[] close = {")", "]", "}"};
+        List closeList = Arrays.asList(close);
+        
+        for (int i = 0; i < len; i++)
+        {
+            String item = tokens[i];
+            int prec = getPrec(item);
 
+            if (operationsList.contains(item))
+            {
+                while (!postFix.isEmpty() && getPrec(postFix.peek()) >= prec)
+                {
+                    strPostfix += (postFix.pop() + " ");
+                }
+                postFix.push(item);
+            }
+            else if (openList.contains(item))
+            {
+                postFix.push(item);
+            }
+            else if (closeList.contains(item))
+            {
+                String openParen = open[closeList.indexOf(item)];
+                while (!postFix.peek().equals(openParen))
+                {
+                    strPostfix += (postFix.pop() + " ");
+                }
+                postFix.pop();
+            }
+            else
+            {
+                strPostfix += (item + " ");
+            }
+        }
+
+        while (!postFix.isEmpty())
+        {
+            strPostfix += (postFix.pop() + " ");
+        }
         // Write code here
         return strPostfix;
+    }
+
+    private static int getPrec(String str)
+    {
+        if (str.equals("+") || str.equals("-"))
+        {
+            return 1;
+        }
+        if (str.equals("*") || str.equals("/") || str.equals("%")) {
+            return 2;
+        }
+        else
+        {
+            return -1;
+        }
     }
 
     // returns the value of an expression in postfix form
@@ -105,9 +164,47 @@ public class Expressions
     public static double evalPostfix(String expr)
     {
         Stack<Integer> postfixOperands = new Stack<Integer>();
+        String[] tokens = expr.split(" ");
+        int len = tokens.length;
+        String[] operations = {"+", "-", "*", "/", "%"};
+        List operationsList = Arrays.asList(operations);
 
-        // Write code here
-        return 0;
+        for (int i = 0; i < len; i++)
+        {
+            String item = tokens[i];
+            if (operationsList.contains(item))
+            {
+                int op1 = postfixOperands.pop();
+                int op2 = postfixOperands.pop();
+
+                if (item.equals("+"))
+                {
+                    postfixOperands.push(op2 + op1);
+                }
+                if (item.equals("-"))
+                {
+                    postfixOperands.push(op2 - op1);
+                }
+                if (item.equals("*"))
+                {
+                    postfixOperands.push(op2 * op1);
+                }
+                if (item.equals("/"))
+                {
+                    postfixOperands.push(op2 / op1);
+                }
+                if (item.equals("%"))
+                {
+                    postfixOperands.push(op2 % op1);
+                }
+            }
+            else
+            {
+                postfixOperands.push(Integer.valueOf(item));
+            }
+        }
+
+        return postfixOperands.peek();
     }
 
     // Tester to check if infix to postfix and evaluate postfix work well
@@ -121,6 +218,12 @@ public class Expressions
 
         exp = "5 % 2 + 3 * 2 - 4 / 2";
         test(exp, 5);   
+
+        exp = "( 2 + 3 ) * 4";
+        test(exp, 20);
+
+        exp = "( { 1 + 2 } * 3 + 2 ) * 4 + [ 3 - 1 ]";
+        test(exp, 46);
 
         // test balanced expressions
         testBalanced("{ 2 + 3 } * ( 4 + 3 )", true);
