@@ -55,7 +55,5 @@ public class StringUtil
 
         if (test2.equalsIgnoreCase(reverseString(test2)))
             System.out.println("Error: " + test2 + " is a palindrome");
-
-
     }
 }

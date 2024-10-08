@@ -1,4 +1,7 @@
-import java.util.*;
+import java.util.Stack;
+import java.util.List;
+import java.util.Arrays;
+import java.util.ArrayList;
 
 /**
  * Write a description of class StringUtil here.
@@ -9,6 +12,28 @@ import java.util.*;
 
 public class Expressions
 {
+    private static String[] split(String str, String expr)
+    {
+        int len = str.length();
+        ArrayList<String> splits = new ArrayList<String>();
+        int splitIndex = 0;
+        for (int i = 0; i < len; i++)
+        {
+            if (str.substring(i, i+1).equals(expr))
+            {
+                if (i != splitIndex)
+                {
+                    splits.add(str.substring(splitIndex, i));
+                }
+                splitIndex = i+1;
+            }
+        }
+        splits.add(str.substring(splitIndex, len));
+        String[] returnValue = new String[splits.size()];
+        returnValue = splits.toArray(returnValue);
+        return returnValue;
+    }
+
     // parenthesis matching : An expression is said to be balanced if
     // every opener has a corresponding closer, in the right order
     // {, [ or ( are the only types of brackets allowed
@@ -90,7 +115,7 @@ public class Expressions
     {
         Stack<String> postFix = new Stack<String>();
         String strPostfix = "";
-        String[] tokens = expr.split(" ");
+        String[] tokens = split(expr, " ");
         int len = tokens.length;
         String[] operations = {"+", "-", "*", "/", "%"};
         List operationsList = Arrays.asList(operations);
