@@ -150,16 +150,39 @@ public class Solitaire
 
 	private boolean canAddToPile(Card card, int index)
 	{
-		Card top = piles[index].peek();
-		
-		return ((card.getRank() == top.getRank()-1) && (card.isRed() != top.isRed()));
+		if (!piles[index].isEmpty())
+		{
+			Card top = piles[index].peek();
+			return ((card.getRank() == top.getRank()-1) && (card.isRed() != top.isRed()));
+		}
+		else
+		{
+			return (card.getRank() == 13);
+		}
+	}
+
+	private boolean canAddToFoundation(Card card, int index)
+	{
+		if (foundations[index].isEmpty())
+		{
+			return (card.getRank() == 1);
+		}
+		else
+		{
+			int rank = card.getRank();
+			String suit = card.getSuit();
+			int foundRank = foundations[index].peek().getRank();
+			String foundSuit = foundations[index].peek().getSuit();
+			
+			return ((suit == foundSuit) && (rank == foundRank + 1));
+		}
 	}
 
 	private Stack<Card> removeFaceUpCards(int index)
 	{
 		Stack<Card> returnValue = new Stack<Card>();
 		
-		while (piles[index].peek().isFaceUp())
+		while (!piles[index].isEmpty() && piles[index].peek().isFaceUp())
 		{
 			returnValue.push(piles[index].pop());
 		}
@@ -202,7 +225,7 @@ public class Solitaire
 		{
 			display.unselect();
 		}
-		else if (!waste.isEmpty() && !display.isPileSelected())
+		else if (!waste.isEmpty())
 		{
 			display.selectWaste();
 		}
@@ -214,6 +237,23 @@ public class Solitaire
 	{
 		//IMPLEMENT ME
 		System.out.println("foundation #" + index + " clicked");
+		if (display.isWasteSelected())
+		{
+			Card card = waste.peek();
+			if (canAddToFoundation(card, index))
+			{
+				foundations[index].push(waste.pop());
+			}
+		}
+		else if (display.isPileSelected())
+		{
+			Card card = piles[display.selectedPile()].peek();
+			if (canAddToFoundation(card, index))
+			{
+				foundations[index].push(piles[display.selectedPile()].pop());
+			}
+		}
+		display.unselect();
 	}
 
 	//precondition:  0 <= index < 7
@@ -222,18 +262,50 @@ public class Solitaire
 	{
 		//IMPLEMENT ME
 		System.out.println("pile #" + index + " clicked");
+		Stack<Card> currentPile = piles[index];
 
-		if (display.isWasteSelected() && canAddToPile(getWasteCard(), index))
+		if (!currentPile.isEmpty() && !currentPile.peek().isFaceUp())
 		{
-			piles[index].push(waste.pop());
-			display.unselect();
+			currentPile.peek().turnUp();
+			display.selectPile(index);
 		}
+		else if (display.isWasteSelected() && canAddToPile(getWasteCard(), index))
+		{
+			currentPile.push(waste.pop());
+			display.unselect();
+			display.selectPile(index);
+		}
+		else if (display.isPileSelected())
+		{
 
-		if (display.isPileSelected())
-		{
-			display.unselect();
+			int prevSelect = display.selectedPile();
+			Stack<Card> cards = removeFaceUpCards(prevSelect);
+
+			// display.unselect();
+
+			// if ((display.selectedPile() == index) && ((currentPile.isEmpty() && rank == 13)
+			// 	|| (rank == currentPile.peek().getRank() - 1)))
+			// {
+			// 	addToPile(cards, index);
+			// }
+			if (prevSelect == index)
+			{
+				display.unselect();
+				addToPile(cards, index);
+			}
+			else if (canAddToPile(cards.peek(), index) && (currentPile.isEmpty() || currentPile.peek().isFaceUp()))
+			{
+				addToPile(cards, index);
+				display.selectPile(index);
+			}
+			else
+			{
+				display.unselect();
+				addToPile(cards, prevSelect);
+				display.selectPile(index);
+			}
 		}
-		else if (!piles[index].isEmpty() && !display.isPileSelected())
+		else
 		{
 			display.selectPile(index);
 		}
