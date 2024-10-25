@@ -48,7 +48,13 @@ public class SolitaireDisplay extends JComponent implements MouseListener
 
 		//aces
 		for (int i = 0; i < 4; i++)
+		{
 			drawCard(g, game.getFoundationCard(i), SPACING * (4 + i) + CARD_WIDTH * (3 + i), SPACING);
+			if (selectedRow == 0 && selectedCol == i+3)
+			{
+				drawBorder(g, SPACING * (4 + i) + CARD_WIDTH * (3 + i), SPACING);
+			}
+		}
 
 		//piles
 		for (int i = 0; i < 7; i++)
@@ -142,6 +148,19 @@ public class SolitaireDisplay extends JComponent implements MouseListener
 		return selectedRow == 0 && selectedCol == 1;
 	}
 
+	/**
+	 * @return if the foundation is selected
+	 */
+	public boolean isFoundationSelected()
+	{
+		return (selectedRow == 0 && selectedCol > 2);
+	}
+
+	public String testSelect()
+	{
+		return selectedRow + " " + selectedCol;
+	}
+
 	public void selectWaste()
 	{
 		selectedRow = 0;
@@ -159,6 +178,24 @@ public class SolitaireDisplay extends JComponent implements MouseListener
 			return selectedCol;
 		else
 			return -1;
+	}
+
+	public int selectedFoundation()
+	{
+		if (selectedRow == 0)
+		{
+			return selectedCol - 3;
+		}
+		else
+		{
+			return -1;
+		}
+	}
+
+	public void selectFoundation(int index)
+	{
+		selectedRow = 0;
+		selectedCol = index+3;
 	}
 
 	public void selectPile(int index)

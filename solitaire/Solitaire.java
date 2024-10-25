@@ -1,5 +1,14 @@
 import java.util.*;
 
+/**
+ * The Solitaire class implements a standard game 
+ * in solitaire.  It randomly shuffles the stock
+ * deck and deals cards to the piles.  It allows
+ * you to move cards to foundation piles by double-clicking
+ * automatically.
+ * @author Lucas Yuan, skeleton code by Ms. Mittal
+ * @date October 24th, 2024
+ */
 public class Solitaire
 {
 	public static void main(String[] args)
@@ -13,6 +22,13 @@ public class Solitaire
 	private Stack<Card>[] piles;
 	private SolitaireDisplay display;
 
+	/**
+	 * Constructor for Solitaire class, which 
+	 * creates all the piles, foundations, stock,
+	 * and waste.  It also randomly creates the stock
+	 * and deals the cards to the piles.
+	 * @postcondition the game is set up
+	 */
 	public Solitaire()
 	{
 		foundations = new Stack[4];
@@ -107,6 +123,10 @@ public class Solitaire
 		}
 	}
 
+	/**
+	 * Deals cards from the stock to the piles
+	 * according to solitaire rules
+	 */
 	private void deal()
 	{
 		for (int i = 0; i < 7; i++)
@@ -119,6 +139,12 @@ public class Solitaire
 		}
 	}
 
+	/**
+	 * Pushes three cards onto the 
+	 * waste pile, while only displaying
+	 * the top one.  Called when the stock
+	 * is clicked
+	 */
 	private void dealThreeCards()
 	{
 		if (stock.size() < 3)
@@ -139,6 +165,13 @@ public class Solitaire
 		}
 	}
 
+	/**
+	 * Puts all of the cards in the waste
+	 * back into the stock.
+	 * @precondition the stock is empty
+	 * @postcondition the waste is empty, all 
+	 * 				  of its cards in the stock
+	 */
 	private void resetStock()
 	{
 		while (!waste.isEmpty())
@@ -148,6 +181,11 @@ public class Solitaire
 		}
 	}
 
+	/**
+	 * @param card to see if it can be added to the pile
+	 * @param index which pile to add to
+	 * @return if the card can be added to the pile at index
+	 */
 	private boolean canAddToPile(Card card, int index)
 	{
 		if (!piles[index].isEmpty())
@@ -161,6 +199,11 @@ public class Solitaire
 		}
 	}
 
+	/**
+	 * @param card to see if it can be added to the foundation
+	 * @param index which foundation to add to
+	 * @returnif the card can be added to the foundation at index
+	 */
 	private boolean canAddToFoundation(Card card, int index)
 	{
 		if (foundations[index].isEmpty())
@@ -178,6 +221,11 @@ public class Solitaire
 		}
 	}
 
+	/**
+	 * @param index the pile to remove from
+	 * @return the stack of card created by popping
+	 * 		   all the face up cards on that pile
+	 */
 	private Stack<Card> removeFaceUpCards(int index)
 	{
 		Stack<Card> returnValue = new Stack<Card>();
@@ -223,6 +271,24 @@ public class Solitaire
 		System.out.println("waste clicked");
 		if (display.isWasteSelected())
 		{
+			if (!waste.isEmpty())
+			{
+				Card wasteCard = waste.peek();
+				int foundationMatch = -1;
+				for (int i = 0; i < 4; i++)
+				{
+					if (canAddToFoundation(wasteCard, i))
+					{
+						foundationMatch = i;
+					}
+				}
+
+				if (foundationMatch > -1)
+				{
+					foundations[foundationMatch].push(wasteCard);
+					waste.pop();
+				}
+			}
 			display.unselect();
 		}
 		else if (!waste.isEmpty())
@@ -244,16 +310,25 @@ public class Solitaire
 			{
 				foundations[index].push(waste.pop());
 			}
+			display.selectFoundation(index);
 		}
-		else if (display.isPileSelected())
+		else if (display.isPileSelected() && !piles[display.selectedPile()].isEmpty())
 		{
 			Card card = piles[display.selectedPile()].peek();
 			if (canAddToFoundation(card, index))
 			{
 				foundations[index].push(piles[display.selectedPile()].pop());
 			}
+			display.selectFoundation(index);
 		}
-		display.unselect();
+		else if (display.isFoundationSelected())
+		{
+			display.unselect();
+		}
+		else if (!foundations[index].isEmpty())
+		{
+			display.selectFoundation(index);
+		}
 	}
 
 	//precondition:  0 <= index < 7
@@ -263,6 +338,9 @@ public class Solitaire
 		//IMPLEMENT ME
 		System.out.println("pile #" + index + " clicked");
 		Stack<Card> currentPile = piles[index];
+		System.out.println(display.isFoundationSelected());
+		System.out.println(display.isWasteSelected());
+		System.out.println(display.testSelect());
 
 		if (!currentPile.isEmpty() && !currentPile.peek().isFaceUp())
 		{
@@ -275,34 +353,69 @@ public class Solitaire
 			display.unselect();
 			display.selectPile(index);
 		}
+		else if (display.isFoundationSelected() && !foundations[display.selectedFoundation()].isEmpty() && 
+				 canAddToPile(getFoundationCard(display.selectedFoundation()), index))
+		{
+			currentPile.push(foundations[display.selectedFoundation()].pop());
+			display.unselect();
+		}
+		else if (!currentPile.isEmpty() && display.isPileSelected())
+		{
+			int prevSelect = display.selectedPile();
+			Card bottomCard = piles[index].peek();
+			Stack<Card> cards = removeFaceUpCards(prevSelect);
+			if (!cards.isEmpty())
+			{
+				Card topCard = cards.peek();
+				if (prevSelect == index)
+				{
+					display.unselect();
+					
+					int foundationMatch = -1;
+					for (int i = 0; i < 4; i++)
+					{
+						if (canAddToFoundation(bottomCard, i))
+						{
+							foundationMatch = i;
+						}
+					}
+
+					if (foundationMatch > -1)
+					{
+						foundations[foundationMatch].push(bottomCard);
+						addToPile(cards, index);
+						piles[index].pop();
+					}
+					else
+					{
+					addToPile(cards, index);
+					}
+				}
+				else if (canAddToPile(topCard, index) && (currentPile.isEmpty() || currentPile.peek().isFaceUp()))
+				{
+					addToPile(cards, index);
+					display.selectPile(index);
+				}
+				else
+				{
+					display.unselect();
+					addToPile(cards, prevSelect);
+					display.selectPile(index);
+				}
+			}
+		}
 		else if (display.isPileSelected())
 		{
-
 			int prevSelect = display.selectedPile();
 			Stack<Card> cards = removeFaceUpCards(prevSelect);
-
-			// display.unselect();
-
-			// if ((display.selectedPile() == index) && ((currentPile.isEmpty() && rank == 13)
-			// 	|| (rank == currentPile.peek().getRank() - 1)))
-			// {
-			// 	addToPile(cards, index);
-			// }
-			if (prevSelect == index)
+			if (!cards.isEmpty())
 			{
-				display.unselect();
-				addToPile(cards, index);
-			}
-			else if (canAddToPile(cards.peek(), index) && (currentPile.isEmpty() || currentPile.peek().isFaceUp()))
-			{
-				addToPile(cards, index);
-				display.selectPile(index);
-			}
-			else
-			{
-				display.unselect();
-				addToPile(cards, prevSelect);
-				display.selectPile(index);
+				Card topCard = cards.peek();
+				if (canAddToPile(topCard, index))
+				{					
+					addToPile(cards, index);
+					display.selectPile(index);
+				}
 			}
 		}
 		else
