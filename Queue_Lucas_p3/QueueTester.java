@@ -1,5 +1,12 @@
 import Queue_Lucas_p3.*;
-
+/**
+ * The QueueTester class does a simple test of the
+ * ArrayQueue class, adding integers and getting
+ * rid of them, until finally seeing if it is
+ * empty.
+ * @author Lucas Yuan
+ * @version October 25th, 2024
+ */
 public class QueueTester {
     public static void main(String[] args) 
     {

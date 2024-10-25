@@ -5,7 +5,7 @@ package Queue_Lucas_p3;
  * to implement a queue data structure with generic
  * types.
  * @author Lucas Yuan
- * @date October 21st, 2024
+ * @version October 21st, 2024
  */
 public interface MyQueue<E> 
 {

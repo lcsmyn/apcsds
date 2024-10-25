@@ -156,11 +156,6 @@ public class SolitaireDisplay extends JComponent implements MouseListener
 		return (selectedRow == 0 && selectedCol > 2);
 	}
 
-	public String testSelect()
-	{
-		return selectedRow + " " + selectedCol;
-	}
-
 	public void selectWaste()
 	{
 		selectedRow = 0;
@@ -180,6 +175,9 @@ public class SolitaireDisplay extends JComponent implements MouseListener
 			return -1;
 	}
 
+	/**
+	 * @return which foundation is selected
+	 */
 	public int selectedFoundation()
 	{
 		if (selectedRow == 0)
@@ -192,6 +190,10 @@ public class SolitaireDisplay extends JComponent implements MouseListener
 		}
 	}
 
+	/**
+	 * @param index what foundation to select
+	 * @postcondition foundation at index is selected
+	 */
 	public void selectFoundation(int index)
 	{
 		selectedRow = 0;

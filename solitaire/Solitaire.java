@@ -338,9 +338,6 @@ public class Solitaire
 		//IMPLEMENT ME
 		System.out.println("pile #" + index + " clicked");
 		Stack<Card> currentPile = piles[index];
-		System.out.println(display.isFoundationSelected());
-		System.out.println(display.isWasteSelected());
-		System.out.println(display.testSelect());
 
 		if (!currentPile.isEmpty() && !currentPile.peek().isFaceUp())
 		{

@@ -6,7 +6,7 @@ package Queue_Lucas_p3;
  * and creates a new array every time the
  * queue is updated
  * @author Lucas Yuan
- * @date October 21st, 2024
+ * @version October 21st, 2024
  */
 public class ArrayQueue<E> implements MyQueue<E>
 {
