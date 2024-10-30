@@ -14,6 +14,8 @@ public class CafeteriaTester {
         line.addStudent("Shaurya", 311544, "Sophomore");
         line.addStudent("Tarush", 311545, "Sophomore");
         line.addStudent("Pascal", 311546, "Sophomore");
+        line.serveStudent();
+        line.addStudent("Pascal", 311546, "Sophomore");
         line.addStudent("Vihaan", 309543, "Sophomore");
         line.addStudent("Jeffery", 309544, "Sophomore");
         line.addStudent("Aarav", 309545, "Sophomore");

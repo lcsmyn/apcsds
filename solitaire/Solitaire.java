@@ -51,8 +51,10 @@ public class Solitaire
 		deal();
 	}
 
-	//returns the card on top of the stock,
-	//or null if the stock is empty
+	/**
+	 * @return the card on top of the stock,
+	 * or null if the stock is empty
+	*/
 	public Card getStockCard()
 	{
 		if (stock.isEmpty())
@@ -65,8 +67,10 @@ public class Solitaire
 		}
 	}
 
-	//returns the card on top of the waste,
-	//or null if the waste is empty
+	/**
+	 * @return the card on top of the waste,
+	 * or null if the waste is empty
+	*/
 	public Card getWasteCard()
 	{
 		if (waste.isEmpty())
@@ -78,11 +82,12 @@ public class Solitaire
 			return waste.peek();
 		}
 	}
-
-	//precondition:  0 <= index < 4
-	//postcondition: returns the card on top of the given
-	//               foundation, or null if the foundation
-	//               is empty
+	/**
+	 * @precondition:  0 <= index < 4
+	 * @postcondition: returns the card on top of the given
+	 *               foundation, or null if the foundation
+	 *               is empty
+	*/
 	public Card getFoundationCard(int index)
 	{
 		if (foundations[index].isEmpty())
@@ -95,8 +100,10 @@ public class Solitaire
 		}
 	}
 
-	//precondition:  0 <= index < 7
-	//postcondition: returns a reference to the given pile
+	/**
+	* @precondition:  0 <= index < 7
+	* @postcondition: returns a reference to the given pile
+	*/
 	public Stack<Card> getPile(int index)
 	{
 		return piles[index];
@@ -246,7 +253,11 @@ public class Solitaire
 		}
 	}
 
-	//called when the stock is clicked
+	/**
+	 * Does actions when the stock pile is clicked
+	 * such as dealing three cards to the waste
+	 * pile.
+	 */
 	public void stockClicked()
 	{
 		//IMPLEMENT ME
@@ -264,7 +275,10 @@ public class Solitaire
 		}
 	}
 
-	//called when the waste is clicked
+	/**
+	 * Called when the waste is clicked.  For example,
+	 * it can move a card from the waste to the piles
+	 */
 	public void wasteClicked()
 	{
 		//IMPLEMENT ME
@@ -297,8 +311,12 @@ public class Solitaire
 		}
 	}
 
-	//precondition:  0 <= index < 4
-	//called when given foundation is clicked
+	/**
+	 * @param index between 0 and 3 inclusive representing
+	 * 				the index of the foundation
+	 * Called when foundation is clicked and sometimes moves
+	 * a card to the foundation
+	 */
 	public void foundationClicked(int index)
 	{
 		//IMPLEMENT ME
@@ -331,8 +349,12 @@ public class Solitaire
 		}
 	}
 
-	//precondition:  0 <= index < 7
-	//called when given pile is clicked
+	/**
+	 * @param index between 0 and 6 inclusive representing
+	 * 				index of pile.
+	 * Called when the pile is clicked, and sometimes moves to
+	 * different piles.
+	 */
 	public void pileClicked(int index)
 	{
 		//IMPLEMENT ME

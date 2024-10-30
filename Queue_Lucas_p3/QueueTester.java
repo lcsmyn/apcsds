@@ -13,12 +13,23 @@ public class QueueTester {
         ArrayQueue<Integer> queue = new ArrayQueue<Integer>();
         queue.enqueue(5);
         queue.enqueue(12);
-        queue.enqueue(12);
-        queue.enqueue(12);
         System.out.println(queue.dequeue());
+        System.out.println(queue.dequeue());
+        System.out.println(queue.isEmpty());
+        queue.enqueue(12);
+        queue.enqueue(12);
+        queue.enqueue(124);
+        System.out.println(queue.dequeue());
+        System.out.println(queue.dequeue());
+        System.out.println(queue.dequeue());
+        queue.enqueue(98);
+        queue.enqueue(145);
+        queue.enqueue(1434);
+        System.out.println(queue.isEmpty());
         System.out.println(queue.dequeue());
         System.out.println(queue.dequeue());
         System.out.println(queue.dequeue());
         System.out.println(queue.isEmpty());
+        System.out.println(queue.dequeue()); // supposed to throw exception
     }
 }
