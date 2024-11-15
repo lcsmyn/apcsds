@@ -266,8 +266,24 @@ public class TreeUtil  //method stubs /Skeleton code
      * @param display which will show the progress of the game
      */
     private static void twentyQuestionsRound(TreeNode t, TreeDisplay display)
-    {    
-        throw new RuntimeException("Write ME!");
+    {
+        System.out.println("Pick an integer between 1 and 10 inclusive.  I will try to guess it.  Enter \"y\" for yes and \"n\" for no.");    
+        TreeNode temp = t;
+        while (temp != null)
+        {
+            display.visit(temp);
+            String question = (String) temp.getValue();
+            System.out.println(question);
+            String ans = getUserInput();
+            if (ans.equals("y"))
+            {
+                temp = temp.getLeft();
+            }
+            if (ans.equals("n"))
+            {
+                temp = temp.getRight();
+            }
+        }
     }
     /** 
      * plays a game of 20 questions
@@ -276,7 +292,23 @@ public class TreeUtil  //method stubs /Skeleton code
      */
     public static void twentyQuestions()
     {
-        throw new RuntimeException("Write ME!");
+        TreeNode root = loadTree("20questions.txt");
+        TreeDisplay display = new TreeDisplay();
+        System.out.println("Let's play 20 questions!");
+        boolean keepPlaying = true;
+        display.displayTree(root);
+        while (keepPlaying)
+        {
+            twentyQuestionsRound(root, display);
+            System.out.println("Enter \"quit\" to quit.  Otherwise, we will play another round.");
+            String ans = getUserInput();
+            if (ans.equals("quit"))
+            {
+                keepPlaying = false;
+            }
+
+        }
+        System.out.println("Thank you for playing!");
     }
     /**
      * copy a binary tree
@@ -372,8 +404,52 @@ public class TreeUtil  //method stubs /Skeleton code
     private static void insertMorse(TreeNode decodingTree, String letter,
                                     String code, TreeDisplay display)
     {
+        if (code.length() > 1)
+        {
+            String expr = code.substring(0, 1);
 
-        throw new RuntimeException("Write ME!");                     
+            if (expr.equals("-"))
+            {
+                if (decodingTree.getLeft() == null)
+                {
+                    decodingTree.setLeft(new TreeNode(null));
+                }
+                display.visit(decodingTree);
+                insertMorse(decodingTree.getLeft(), letter, code.substring(1), display);
+            }
+
+            if (expr.equals("."))
+            {
+                if (decodingTree.getRight() == null)
+                {
+                    decodingTree.setRight(new TreeNode(null));
+                }
+                display.visit(decodingTree);
+                insertMorse(decodingTree.getRight(), letter, code.substring(1), display);
+            }
+        }
+        else
+        {
+            if (code.equals("-"))
+            {
+                if (decodingTree.getLeft() == null)
+                {
+                    decodingTree.setLeft(new TreeNode(null));
+                }
+                display.visit(decodingTree);
+                decodingTree.getLeft().setValue(letter);
+            }
+
+            if (code.equals("."))
+            {
+                if (decodingTree.getRight() == null)
+                {
+                    decodingTree.setRight(new TreeNode(null));
+                }
+                display.visit(decodingTree);
+                decodingTree.getRight().setValue(letter);
+            }
+        }
     }
     /**
      * decodes Morse code by walking the decoding tree according to the input code
@@ -384,7 +460,28 @@ public class TreeUtil  //method stubs /Skeleton code
      */
     public static String decodeMorse(TreeNode decodingTree, String cipherText, TreeDisplay display)
     {
-        throw new RuntimeException("Write ME!");
+        String result = "";
+        String[] array = cipherText.split(" ");
+        for (String currentExpr : array)
+        {
+            String newExpr = new String(currentExpr);
+            TreeNode currentNode = decodingTree;
+            while (newExpr.length() > 0)
+            {
+                String expr = newExpr.substring(0, 1);
+                if (expr.equals("-"))
+                {
+                    currentNode = currentNode.getLeft();
+                }
+                if (expr.equals("."))
+                {
+                    currentNode = currentNode.getRight();
+                }
+                newExpr = newExpr.substring(1);
+            }
+            result += currentNode.getValue();
+        }
+        return result;
     }
     /**
     * optional work

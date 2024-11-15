@@ -1,0 +1,39 @@
+Is it even?
+Is it prime?
+Is it 2?
+$
+$
+Is it a power of 2?
+Is it equal to twice its own square root?
+Is it 4?
+$
+$
+Is it 8?
+$
+$
+Is it equal to half of the sum of its divisors?
+Is it 6?
+$
+$
+Is it 10?
+$
+$
+Is it prime?
+Is it equal to Jackson's score on the second Barron's quiz?
+Is it 5?
+$
+$
+Is it the smaller of the two remaining possibilities?
+Is it 3?
+$
+$
+Is it 7?
+$
+$
+Does it have more than one divisor?
+Is it 9?
+$
+$
+Is it 1?
+$
+$
