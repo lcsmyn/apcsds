@@ -1,12 +1,15 @@
   import java.util.*;
 /**
  * TreeUtil contains the following methods for manipulating binary trees:
- * < put in your list of methods here>
- * @author 
- * @version
+ * leftmost, rightmost, maxDepth, createRandom, countNodes, countLeaves
+ * preorder, inorder, postorder, fillList, saveTree, buildTree, loadTree
+ * twentyQuestions, copy, sameShape, createDecodingTree, insertMorse,
+ * and decodeMorse
+ * @author Lucas Yuan
+ * @version November 20th, 2024
  *
  */ 
-public class TreeUtil  //method stubs /Skeleton code
+public class TreeUtil
 {
     //used to prompt for command line input
     private static Scanner in = new Scanner(System.in);
