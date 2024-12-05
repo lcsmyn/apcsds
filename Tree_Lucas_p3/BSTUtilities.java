@@ -142,10 +142,10 @@ public abstract class BSTUtilities
 	{
 		if (contains(t, x, display))
 		{
-			System.out.println("Got here");
 			TreeNode temp = t;
 			if (x.equals(t.getValue()))
 			{
+				System.out.println("got here");
 				t = deleteNode(t, display);
 			}
 			else
