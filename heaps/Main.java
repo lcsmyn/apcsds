@@ -19,6 +19,8 @@ public class Main {
         HeapDisplay display = new HeapDisplay();
         HeapDisplay display2 = new HeapDisplay();
         HeapDisplay display3 = new HeapDisplay();
+        HeapDisplay display4 = new HeapDisplay();
+        HeapDisplay  display5 = new HeapDisplay();
 
         // constructs a HeapUtil object for array
         HeapUtil util = new HeapUtil(11);
@@ -42,9 +44,13 @@ public class Main {
         }
         // array before sorting
         System.out.println(Arrays.toString(arr));
+        display4.displayHeap(arr, 10);
         // sorts the array
         arr = util.heapSort(arr);
         // array after sorting
         System.out.println(Arrays.toString(arr));
+        display5.displayHeap(arr, 10);
+
+
     }
 }

@@ -1,5 +1,3 @@
-package Tree_Lucas_p3;
-
 /**
 * The TreeNode class creates a node that contains an
 * object value, a reference to the left node,

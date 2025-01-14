@@ -1,5 +1,3 @@
-import Tree_Lucas_p3.TreeNode;
-
 /**
  * The TreeUtil class provides several utility
  * methods for operating on a binary tree.  You can
@@ -61,14 +59,14 @@ public class TreeUtil {
         {
             return -1;
         }
-        else if (t.getLet() == null && t.getRight() == null)
+        else if (t.getLeft() == null && t.getRight() == null)
         {
             return 1;
         }
         else
         {
-            int maxLeft = t.getLeft().maxDepth();
-            int maxRight = t.getRight().maxDepth();
+            int maxLeft = maxDepth(t.getLeft());
+            int maxRight = maxDepth(t.getRight());
             if (maxLeft > maxRight)
             {
                 return maxLeft+1;
