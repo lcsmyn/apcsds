@@ -14,7 +14,10 @@ public class MyHashSet<E>
 		buckets = new LinkedList[NUM_BUCKETS];
 		size = 0;
 
-		//MISSING CODE
+		for (int i = 0; i < buckets.length; i++)
+		{
+			buckets[i] = new LinkedList<E>();
+		}
 	}
 
 	//returns the index of the bucket where obj might be found
@@ -53,10 +56,6 @@ public class MyHashSet<E>
 		if (!contains(obj))
 		{
 			int index = toBucketIndex(obj);
-			if (buckets[index] == null)
-			{
-				buckets[index] = new LinkedList<E>();
-			}
 			buckets[index].add(obj);
 			size++;
 			return true;
@@ -94,7 +93,7 @@ public class MyHashSet<E>
 		String s = "";
 		for (int i = 0; i < buckets.length; i++)
 		{
-			if (buckets[i] != null && buckets[i].size() > 0)
+			if (buckets[i].size() > 0)
 			{
 				s += i + ":" + buckets[i] + " ";
 			}
