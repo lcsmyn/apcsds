@@ -87,61 +87,61 @@ public class Hurricane
     //Getters
 
     /**
-     * Comment this method.
+     * Gets the name.
+     * @return the name
      */
     public String getName()
     {
-        // replace the following line
         return name;
     }
 
     /**
-     * Comment this method.
+     * Gets the month.
+     * @return the month
      */
     public String getMonth()
     {
-        // replace the following line
         return month;
     }
 
     /**
-     * Comment this method.
+     * Gets the pressure.
+     * @return the pressure
      */
     public int getPressure()
     {
-        // replace the following line
         return pressure;
     }
 
     /**
-     * Comment this method.
+     * Gets the speed.
+     * @return the speed
      */
     public int getSpeed()
     {
-        // replace the following line
         return speed;
     }
 
     /**
-     * Comment this method.
+     * Gets the year.
+     * @return the year
      */
     public int getYear()
     {
-        // replace the following line
         return year;
     }
 
     /**
-     * Comment this method.
+     * Gets the category.
+     * @return the category
      */
     public int getCategory()
     {
-        // replace the following line
         return category;
     }
 
     /**
-     * Comment this method even though you did not write it.
+     * Prints the string representation of the hurricane object
      */
     public void print()
     {
@@ -149,7 +149,8 @@ public class Hurricane
     }
 
     /**
-     * Alter code a bit then comment this method even though you did not write it.
+     * Turns fields of the hurricane into an easy-to-read string format
+     * @return string form of the hurricane
      */
     public String toString()
     {
@@ -158,47 +159,62 @@ public class Hurricane
     }
 
     /**
-     * Comment this method.
+     * Coompares year to another hurricane.
+     * @param h the other hurricane
+     * @return positive integer if this hurricane was in a later year, a negative
+     * integer if this hurricane was in an earlier year, and 0 if they were in the
+     * same year.
      */
     public int compareYearTo(Hurricane h)
     {
-        // replace the following line
         return year - h.year;
     }
 
     /**
-     * Comment this method.
+     * Coompares name to another hurricane.
+     * @param h the other hurricane
+     * @return positive integer if this hurricane is alphabetically ahead of the other
+     * hurricane, a negative integer if this hurricane is alphabetically before the other
+     * hurricane, and 0 if the two hurricanes have the same name.
      */
     public int compareNameTo(Hurricane h)
     {
-        // replace the following line
         return name.compareTo(h.name);
     }
 
     /**
-     * Comment this method.
+     * Coompares pressure to another hurricane.
+     * @param h the other hurricane
+     * @return positive integer if this hurricane has higher pressure than the other
+     * hurricane, a negative integer if this hurricane has lower pressure than the other
+     * hurricane, and 0 if the two hurricanes have the same pressure.
      */
     public int comparePressureTo(Hurricane h)
     {
-        // replace the following line
         return pressure - h.pressure;
     }
 
     /**
-     * Comment this method.
+     * Coompares speed to another hurricane.
+     * @param h the other hurricane
+     * @return positive integer if this hurricane has higher speed than the other
+     * hurricane, a negative integer if this hurricane has lower speed than the other
+     * hurricane, and 0 if the two hurricanes have the same speed.
      */
     public int compareSpeedTo(Hurricane h)
     {
-        // replace the following line
         return speed - h.speed;
     }
 
     /**
-     * Comment this method.
+     * Coompares pressure to another hurricane.
+     * @param h the other hurricane
+     * @return positive integer if this hurricane has higher category than the other
+     * hurricane, a negative integer if this hurricane has lower category than the other
+     * hurricane, and 0 if the two hurricanes have the same category.
      */
     public int compareCategoryTo(Hurricane h)
     {
-        // replace the following line
         return category - h.category;
     }
 }

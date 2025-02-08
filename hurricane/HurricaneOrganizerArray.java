@@ -17,8 +17,9 @@ public class HurricaneOrganizerArray
     private Hurricane[] hurricanes;
 
     /**
-     * Comment this constructor even though you did not write it.
-     * 
+     * Creates an instance of a class to organize hurricanes, with the array of
+     * hurricanes taken from a file.
+     * @param filename the file to be read
      * @throws IOException  if file with the hurricane information cannot be found
      */
     public HurricaneOrganizerArray(String filename) throws IOException
@@ -27,8 +28,9 @@ public class HurricaneOrganizerArray
     }
 
     /**
-     * Comment this method even though you did not write it.
-     * 
+     * Finds number of hurricanes contained within the file.
+     * @param filename the file to read for hurricane data
+     * @return number of hurricanes found in file
      * @throws IOException  if file with the hurricane information cannot be found
      */
     private static int determineFileLength(String filename) throws IOException
@@ -46,7 +48,10 @@ public class HurricaneOrganizerArray
     }
 
     /**
-     * Comment this method even though you did not write it.
+     * Reads hurricane information and puts it into an array of hurricanes which is
+     * a field.
+     * @param filename the name of the file
+     * @throws IOexception if file with hurricane information cannot be found
      */
     public void readFile(String filename) throws IOException
     {
@@ -76,7 +81,8 @@ public class HurricaneOrganizerArray
     }
 
     /**
-     * Comment this method.
+     * Finds the maximum wind speed in the stored hurricanes.
+     * @return the maximum wind speed
      */
     public int findMaxWindSpeed()
     {
@@ -100,9 +106,10 @@ public class HurricaneOrganizerArray
     }
 
     /**
-     * Comment this method.
+     * Finds the maximum pressure in the stored hurricanes.
+     * @return the maximum pressure
      */
-    public int findMaxPressure( )
+    public int findMaxPressure()
     {
         if (hurricanes.length == 0)
         {
@@ -124,9 +131,10 @@ public class HurricaneOrganizerArray
     }
 
     /**
-     * Comment this method.
+     * Finds the minimum wind speed in the stored hurricanes.
+     * @return the minimum wind speed
      */
-    public int findMinWindSpeed( )
+    public int findMinWindSpeed()
     {
         if (hurricanes.length == 0)
         {
@@ -148,7 +156,8 @@ public class HurricaneOrganizerArray
     }
 
     /**
-     * Comment this method.
+     * Finds the minimum pressure in the stored hurricanes.
+     * @return the minimum pressure
      */
     public int findMinPressure( )
     {
@@ -172,7 +181,8 @@ public class HurricaneOrganizerArray
     }
 
     /**
-     * Comment this method.
+     * Finds the average wind speed.
+     * @return the average wind speed
      */
     public double calculateAverageWindSpeed()
     {
@@ -185,7 +195,8 @@ public class HurricaneOrganizerArray
     }
 
     /**
-     * Comment this method.
+     * Finds the average pressure.
+     * @return the average pressure
      */
     public double calculateAveragePressure()
     {
@@ -198,9 +209,10 @@ public class HurricaneOrganizerArray
     }
 
     /**
-     * Comment this method.
+     * Finds the average category.
+     * @return the average category
      */
-    public double calculateAverageCategory( )
+    public double calculateAverageCategory()
     {
         int sum = 0;
         for (int i = 0; i < hurricanes.length; i++)
@@ -283,26 +295,6 @@ public class HurricaneOrganizerArray
             int j = 2*i-1;
             while (j < hurricanes.length)
             {
-                // Hurricane[] temp = new Hurricane[2*i];
-                // int point1 = j-2*i+1;
-                // int point2 = j-i+1;
-                // // merge j-2*i+1 to j-i and j-i+1 to j all inclusive
-                // for (int k = 0; k < 2*i; k++)
-                // {
-                //     Hurricane h1 = hurricanes[point1];
-                //     Hurricane h2 = hurricanes[point2];
-                //     if (point1 <= j-i && (point2 > j || (h1.getPressure() > h2.getPressure())))
-                //     {
-                //         temp[k] = h1;
-                //         point1++;
-                //     }
-                //     else
-                //     {
-                //         temp[k] = h2;
-                //         point2++;
-                //     }
-                // }
-                // j += 2*i;
                 mergeDescendingPressure(j-2*i+1, j-i, j);
                 j += 2*i;
             }
@@ -313,6 +305,13 @@ public class HurricaneOrganizerArray
         }
     }
 
+    /**
+     * Helper method to merge two sorted segments of hurricanes together.
+     * 
+     * @param start starting index of first segment
+     * @param mid ending index of first segment (included in first)
+     * @param end ending index of second segment
+     */
     private void mergeDescendingPressure(int start, int mid, int end)
     {
         Hurricane[] temp = new Hurricane[end-start+1];
@@ -533,7 +532,7 @@ public class HurricaneOrganizerArray
     }
 
     /**
-     * Comment this method even though you did not write it.
+     * Prints the header for the hurricane with their fields under headings
      */
     public void printHeader()
     {
@@ -543,7 +542,7 @@ public class HurricaneOrganizerArray
     }
 
     /**
-     * Comment this method even though you did not write it.
+     * Prints the entire hurricanes field.
      */
     public void printHurricanes()
     {
@@ -551,7 +550,8 @@ public class HurricaneOrganizerArray
     }
 
     /**
-     * Add comments here even though you did not write the method.
+     * Prints a list of hurricanes given an array of them.
+     * @param hurs the array of hurricanes to print
      */
     public void printHurricanes(Hurricane [] hurs)
     {
@@ -568,7 +568,7 @@ public class HurricaneOrganizerArray
     }
 
     /**
-     * Add comments here even though you did not write the method.
+     * Prints the menu for the user to choose which functions to test
      */
     public void printMenu()
     {
@@ -587,7 +587,7 @@ public class HurricaneOrganizerArray
     }
 
     /**
-     * Add comments here even though you did not write the method.
+     * Prints the maximum and minimum pressure and wind speed.
      */
     public void printMaxAndMin( )
     {
@@ -602,7 +602,7 @@ public class HurricaneOrganizerArray
     }
 
     /**
-     * Add comments here even though you did not write the method.
+     * Prints the average wind speed, pressure, and category.
      */
     public void printAverages( )
     {
@@ -615,7 +615,9 @@ public class HurricaneOrganizerArray
     }
 
     /**
-     * Add comments here even though you did not write the method.
+     * Method which determines which other methods to call in the class based on
+     * user input.
+     * @return whether the user is finished with testing
      */
     public boolean interactWithUser( )
     {
@@ -683,7 +685,7 @@ public class HurricaneOrganizerArray
     }
 
     /**
-     * Comment the method even though you did not write it.
+     * Main method to test the functionality of the HurricaneOrganizerArray class.
      * 
      * @param args  user's information from the command line
      * 
