@@ -1,5 +1,11 @@
 /**
-* Write a complete class description of  Sorter  here.
+* The Sorter class implements the insertion sort, selection sort, and mergesort.
+* It also contains helper methods for these sorting algorithm.  Selection sort picks
+* the lowest element and puts it into the next position in the list, insertion sort
+* swaps the next index until it reaches the correct position, and mergesort merges sorted
+* arrays.
+* @author Lucas Yuan
+* @version February 3rd, 2025
 */
 public class Sorter
 {
@@ -41,6 +47,9 @@ public class Sorter
     /**
      * Method: indexOfMin()
      * Usage: 
+     * @param a an array of comparables
+     * @param startIndex the starting index to find the minimum index of
+     * @return the index of the minimum element starting from startIndex
      */
     public int indexOfMin(Comparable[] a, int startIndex)
     {
@@ -66,7 +75,8 @@ public class Sorter
 
     /**
      * Method: selectionSort()
-     * Usage: 
+     * Usage: sorts the array using the selection sort algorithm
+     * @param a an array of comparables
      */
     public void selectionSort(Comparable[] a)
     {
@@ -83,7 +93,9 @@ public class Sorter
 
     /**
      * Method: insert()
-     * Usage: 
+     * Usage: swaps the next element until it reaches the correct position in the array
+     * @param a an array of comparables
+     * @param nextIndex the index of the next elemtn to swap
      */
     public void insert(Comparable[] a, int nextIndex)
     {
@@ -107,7 +119,8 @@ public class Sorter
 
     /**
      * Method: insertionSort()
-     * Usage: s
+     * Usage: sorts the array using the insertion sort algorithm
+     * @param a an array of comparables
      */
     public void insertionSort(Comparable[] a)
     {
@@ -120,7 +133,8 @@ public class Sorter
 
     /**
      * Method: mergesort()
-     * Usage: 
+     * Usage: sorts the array using the mergesort algorithm
+     * @param a an array of comparables
      */
     public void mergesort(Comparable[] a)
     {
@@ -130,7 +144,10 @@ public class Sorter
 
     /**
      * Method: mergesortHelp()
-     * Usage: 
+     * Usage: same as mergesort but gives parameters for parts of the array to sort
+     * @param a an array of comparables
+     * @param lowIndex the lower bound of sorting
+     * @param highIndex the upper bound of sorting
      */
     private void mergesortHelp(Comparable[] a, int lowIndex, int highIndex)
     {
@@ -191,18 +208,6 @@ public class Sorter
             point++;
         }
         
-        // Comparable finalVal1 = a[p1];
-        // Comparable finalVal2 = a[p2];
-        // if (finalVal1.compareTo(finalVal2) < 0)
-        // {
-        //     newArr[point] = finalVal1;
-        //     newArr[point+1] = finalVal2;
-        // }
-        // else
-        // {
-        //     newArr[point] = finalVal2;
-        //     newArr[point+1] = finalVal1;
-        // }
         for (int i = p1; i <= midIndex; i++)
         {
             newArr[point] = a[i];

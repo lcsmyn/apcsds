@@ -1,7 +1,9 @@
 import javax.management.RuntimeErrorException;
 
 /**
-* Write a complete class description of  MyLocation  here.
+* The MyLocation class is a comparable object which represents a position in
+* an array.  It has instance variables for row and column position and a 
+* method to compare two MyLocation objects.
 */
 public class MyLocation implements Comparable
 {
@@ -25,7 +27,8 @@ public class MyLocation implements Comparable
 
     /**
      * Method: getRow()
-     * Usage: 
+     * Usage: gets the row of the object
+     * @return the row of the MyLocation object
      */
     public int getRow()
     {
@@ -34,7 +37,8 @@ public class MyLocation implements Comparable
 
     /**
      * Method: getCol()
-     * Usage: 
+     * Usage: gets the column of the object
+     * @return the column of the MyLocation object
      */
     public int getCol()
     {
@@ -43,25 +47,40 @@ public class MyLocation implements Comparable
 
     /**
      * Method: equals()
-     * Usage: 
+     * Usage: checks if this object is equal to another
+     * @return whether the other object is a MyLocation and has
+     * the same row and column values
      */
     public boolean equals(Object other)
     {
-        return false;
+        if (other instanceof MyLocation)
+        {
+            MyLocation loc = (MyLocation) other;
+            return (col == loc.col && row == loc.row);
+        }
+        else
+        {
+            return false;
+        }
     }
 
     /**
      * Method: toString()
-     * Usage: 
-       */
+     * Usage: converts the object to a string form
+     * @return the row and column of the MyLocation in an ordered pair
+     */
     public String toString()
     {
-        return "";
+        return "(" + row + ", " + col + ")";
     }
 
     /**
      * Method: compareTo()
-     * Usage: 
+     * Usage: compares an object to this current object
+     * @param x an object
+     * @return a negative number if x has a lower row, or if it has equal row but lower
+     * column.  If they have equal rows and columns it returns 0.  Otherwise it returns
+     * a positive number.  If x is not a MyLocation it throws an exception
      */
     public int compareTo(Object x)
     {
@@ -79,7 +98,7 @@ public class MyLocation implements Comparable
         }
         else
         {
-            throw new RuntimeException("skibidi!!");
+            throw new RuntimeException("not comparable");
         }
     }
 }
