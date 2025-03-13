@@ -4,6 +4,8 @@ import javax.management.RuntimeErrorException;
 * The MyLocation class is a comparable object which represents a position in
 * an array.  It has instance variables for row and column position and a 
 * method to compare two MyLocation objects.
+* @author Lucas Yuan
+* @version February 21, 2025
 */
 public class MyLocation implements Comparable
 {
@@ -23,6 +25,7 @@ public class MyLocation implements Comparable
     {
         row = r;
         col = c;
+        System.out.println(this);
     }
 
     /**
@@ -48,6 +51,7 @@ public class MyLocation implements Comparable
     /**
      * Method: equals()
      * Usage: checks if this object is equal to another
+     * @param other object to check if it's equal to
      * @return whether the other object is a MyLocation and has
      * the same row and column values
      */
@@ -62,6 +66,15 @@ public class MyLocation implements Comparable
         {
             return false;
         }
+    }
+
+    /**
+     * Gives the hash code for this MyLocation object
+     * @return sum of row and col, the hash code
+     */
+    public int hashCode()
+    {
+        return row+col;
     }
 
     /**

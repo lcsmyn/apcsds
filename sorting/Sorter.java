@@ -24,12 +24,6 @@ public class Sorter
     public static void main(String[] args)
     {
         Sorter sorter = new Sorter();
-        // Integer[] test = {1, 4, 2, 3};
-        // sorter.merge(test, 0, (test.length-1)/2, test.length-1);
-        // for (int i = 0; i < test.length; i++)
-        // {
-        //     System.out.print(test[i] + " ");
-        // }
     }
     
     /**
